@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMate AI — Autonomous Movie Recommendation Agent</title>
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/animations.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-group">
+        <div class="logo-icon">🎬</div>
+        <div class="logo-text">
+          <h1 class="site-title">CineMate <span class="red">AI</span></h1>
+          <p class="site-subtitle">Your Autonomous Movie Recommendation Agent</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status-badge" id="statusBadge">
+          <span class="status-dot idle"></span>
+          <span id="statusText">Idle</span>
+        </div>
+        <button class="btn-clear" onclick="clearSession()">🗑 Clear</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="main-layout">
+
+    <!-- SIDEBAR: Memory Panel -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">🧠 Agent Memory</h3>
+        <p class="sidebar-hint">I remember your preferences across this session.</p>
+
+        <div class="memory-section">
+          <div class="memory-label">🎭 Favorite Genres</div>
+          <div class="memory-tags" id="memGenres">
+            <span class="empty-tag">None yet</span>
+          </div>
+        </div>
+
+        <div class="memory-section">
+          <div class="memory-label">⭐ Favorite Actors</div>
+          <div class="memory-tags" id="memActors">
+            <span class="empty-tag">None yet</span>
+          </div>
+        </div>
+
+        <div class="memory-section">
+          <div class="memory-label">🌐 Preferred Language</div>
+          <div class="memory-tags" id="memLanguages">
+            <span class="empty-tag">None yet</span>
+          </div>
+        </div>
+
+        <div class="memory-section">
+          <div class="memory-label">🎬 Past Picks</div>
+          <div class="memory-tags" id="memHistory">
+            <span class="empty-tag">None yet</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Example Queries -->
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">💡 Try These</h3>
+        <div class="example-queries">
+          <button class="example-btn" onclick="sendExample('Suggest thriller movies')">🔪 Suggest thriller movies</button>
+          <button class="example-btn" onclick="sendExample('Recommend Marvel superhero movies')">🦸 Recommend Marvel movies</button>
+          <button class="example-btn" onclick="sendExample('Find family movies for tonight')">👨‍👩‍👧 Family movies tonight</button>
+          <button class="example-btn" onclick="sendExample('Recommend Telugu comedy movies')">😂 Telugu comedy movies</button>
+          <button class="example-btn" onclick="sendExample('Best sci-fi movies like Interstellar')">🚀 Sci-fi like Interstellar</button>
+          <button class="example-btn" onclick="sendExample('I love action movies with Tom Cruise')">💥 Tom Cruise action films</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CHAT AREA -->
+    <section class="chat-section">
+
+      <!-- Planning Steps Panel -->
+      <div class="steps-panel" id="stepsPanel" style="display:none;">
+        <div class="steps-header">⚙️ Agent Execution Plan</div>
+        <div class="steps-list" id="stepsList"></div>
+      </div>
+
+      <!-- Chat History -->
+      <div class="chat-history" id="chatHistory">
+        <!-- Welcome Message -->
+        <div class="message ai-message fade-in">
+          <div class="message-avatar">🎬</div>
+          <div class="message-bubble">
+            <p>Hey there! I'm <strong>CineMate AI</strong> 👋 — your autonomous movie recommendation agent.</p>
+            <p>I can <strong>plan</strong>, <strong>search</strong>, and <strong>recommend</strong> movies tailored just for you. Tell me what you're in the mood for, and I'll take it from there!</p>
+            <p>Try something like: <em>"Suggest a good thriller movie"</em> or <em>"I love Korean dramas, any recommendations?"</em></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Movie Cards Grid -->
+      <div class="movies-grid" id="moviesGrid"></div>
+
+      <!-- Input Area -->
+      <div class="chat-input-area">
+        <div class="input-wrapper">
+          <textarea
+            id="userInput"
+            class="chat-input"
+            placeholder="Ask me anything... e.g. 'Recommend horror movies like Get Out'"
+            rows="1"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <span id="sendIcon">➤</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Shiva Patel &nbsp;|&nbsp; Built for <strong>GENAI Internship — Milestone 2</strong> &nbsp;|&nbsp; Powered by Groq × TMDB</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
